@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: nosql-injection-lab-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: MONGODB_URI
+        sync: false
+      - key: DB_NAME
+        value: nosql_injection_lab
+      - key: FRONTEND_ORIGIN
+        sync: false
