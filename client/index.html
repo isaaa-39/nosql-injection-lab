@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MongoDB üzərində NoSQL Injection hücumu və müdafiəsinin interaktiv tədris laboratoriyası.">
+  <meta name="theme-color" content="#a91f2b">
+  <title>NoSQL Injection Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%23a91f2b'/%3E%3Ctext x='32' y='44' font-size='38' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="NoSQL Injection Lab ana səhifə">
+      <span class="brand-mark">N</span>
+      <span><strong>NoSQL Injection Lab</strong><small>MongoDB təhlükəsizlik praktikası</small></span>
+    </a>
+    <div class="topbar-right">
+      <span class="lab-pill"><span class="dot"></span> Tədris mühiti</span>
+      <a class="top-link" href="#how-it-works">Necə işləyir?</a>
+    </div>
+  </header>
+
+  <main id="top" class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">İNTERAKTİV TƏHLÜKƏSİZLİK LABORATORİYASI</div>
+        <h1>NoSQL Injection<br><span>hücumu və müdafiəsi</span></h1>
+        <p>MongoDB verilənlər bazasına real HTTP sorğuları göndərin. Eyni login sınağının zəif və qorunan versiyalarda necə fərqli nəticə verdiyini müqayisə edin.</p>
+        <div class="hero-tags"><span>Real MongoDB Atlas</span><span>Node.js API</span><span>Canlı HTTP cavabları</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+        <div class="database-icon"><div class="db-top"></div><div class="db-line"></div><div class="db-line"></div><div class="db-bottom"></div></div>
+        <div class="art-lock">⌑</div>
+        <div class="art-label">MONGODB</div>
+      </div>
+    </section>
+
+    <section class="notice" role="note">
+      <span class="notice-icon">!</span>
+      <div><strong>Yalnız laboratoriya üçündür</strong><p>Bu layihə yalnız saxta demo hesabları və ayrıca <code>lab_accounts</code> kolleksiyası ilə işləyir. Real parol və şəxsi məlumat daxil etməyin. Zəif endpoint qəsdən həssas saxlanılıb ki, hücum tədris məqsədilə göstərilsin.</p></div>
+    </section>
+
+    <section class="connection-row">
+      <div class="section-kicker">SERVERİN VƏZİYYƏTİ</div>
+      <div class="connection-status" id="health-status"><span class="status-dot pending"></span><span>Bağlantı yoxlanılır...</span></div>
+      <button class="button button-light button-small" id="check-health" type="button">Yenilə</button>
+    </section>
+
+    <section class="demo-grid" aria-label="Login hücumu və müdafiəsi">
+      <article class="demo-card vulnerable-card">
+        <div class="card-heading">
+          <div class="card-icon danger-icon">⚠</div>
+          <div><div class="card-kicker">SINAQ 01</div><h2>Zəif login</h2></div>
+          <span class="risk-tag">HƏSSAS</span>
+        </div>
+        <p class="card-description">Server istifadəçidən gələn JSON dəyərlərini tip yoxlaması etmədən MongoDB sorğusuna əlavə edir.</p>
+        <div class="field-group"><label for="v-user">İstifadəçi adı</label><input id="v-user" type="text" value="admin" autocomplete="off"></div>
+        <div class="field-group"><label for="v-pass">Parol</label><input id="v-pass" type="password" value="AdminLab2026!" autocomplete="off"></div>
+        <div class="button-stack">
+          <button class="button button-outline" id="v-normal" type="button">Normal giriş sınağı</button>
+          <button class="button button-red" id="v-attack" type="button"><span>⚡</span> NoSQL Injection et</button>
+        </div>
+        <div class="result-box" id="v-result" aria-live="polite">
+          <div class="result-placeholder"><span class="placeholder-icon">↳</span><span>Nəticə burada görünəcək. Əvvəlcə sınaq düymələrindən birini seçin.</span></div>
+        </div>
+      </article>
+
+      <article class="demo-card secure-card">
+        <div class="card-heading">
+          <div class="card-icon safe-icon">✓</div>
+          <div><div class="card-kicker">SINAQ 02</div><h2>Təhlükəsiz login</h2></div>
+          <span class="safe-tag">QORUNUR</span>
+        </div>
+        <p class="card-description">Server yalnız mətn tipli məlumat qəbul edir, istifadəçini tapır və parolu bcrypt hash ilə yoxlayır.</p>
+        <div class="field-group"><label for="s-user">İstifadəçi adı</label><input id="s-user" type="text" value="admin" autocomplete="off"></div>
+        <div class="field-group"><label for="s-pass">Parol</label><input id="s-pass" type="password" value="AdminLab2026!" autocomplete="off"></div>
+        <div class="button-stack">
+          <button class="button button-outline" id="s-normal" type="button">Normal giriş sınağı</button>
+          <button class="button button-dark" id="s-attack" type="button"><span>🛡</span> Eyni hücumu yoxla</button>
+        </div>
+        <div class="result-box" id="s-result" aria-live="polite">
+          <div class="result-placeholder"><span class="placeholder-icon">↳</span><span>Nəticə burada görünəcək. Əvvəlcə sınaq düymələrindən birini seçin.</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="payload-section">
+      <div class="payload-heading"><div><div class="section-kicker">HÜCUM NÜMUNƏSİ</div><h2>Göndərilən JSON sorğusu</h2></div><span class="payload-chip">MongoDB operatoru: <code>$ne</code></span></div>
+      <p class="muted">“NoSQL Injection et” düyməsi bu test obyektini backend-ə göndərir. <code>$ne</code> operatoru “bərabər deyil” mənasını verir.</p>
+      <pre class="code-window"><div class="code-title"><span class="window-dots"><i></i><i></i><i></i></span><span>POST /api/lab/login</span><span class="json-label">JSON</span></div><code>{
+  <span class="code-key">"username"</span>: { <span class="code-op">"$ne"</span>: <span class="code-null">null</span> },
+  <span class="code-key">"password"</span>: { <span class="code-op">"$ne"</span>: <span class="code-null">null</span> }
+}</code></pre>
+      <div class="payload-note"><span>ⓘ</span> Bu payload yalnız laboratoriyanın saxta hesab kolleksiyasına göndərilir. Sayt başqa sistemlərə hücum etmir.</div>
+    </section>
+
+    <section class="flow-section" id="how-it-works">
+      <div class="section-kicker">İZAH</div><h2>Arxa planda nə baş verir?</h2>
+      <div class="flow-grid">
+        <div class="flow-step"><span class="step-number">01</span><div class="flow-symbol">⌨</div><h3>Brauzer</h3><p>Login məlumatı və ya test JSON-u göndərir.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="step-number">02</span><div class="flow-symbol">{ }</div><h3>Node.js API</h3><p>HTTP sorğusunu qəbul edib MongoDB query yaradır.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="step-number">03</span><div class="flow-symbol">▤</div><h3>MongoDB</h3><p>Yalnız demo hesablarının saxlandığı kolleksiyanı yoxlayır.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="step-number">04</span><div class="flow-symbol">↩</div><h3>HTTP cavabı</h3><p>Uğurlu giriş və ya rədd edilmə nəticəsini qaytarır.</p></div>
+      </div>
+    </section>
+
+    <section class="credentials">
+      <div class="credentials-icon">i</div>
+      <div class="credentials-content"><strong>Demo hesabları</strong><p>Normal login sınağı üçün aşağıdakı saxta hesablar yaradılır:</p><div class="credential-list"><code>admin</code><code>AdminLab2026!</code><span>və ya</span><code>student</code><code>StudentLab2026!</code></div></div>
+    </section>
+  </main>
+
+  <footer><span>NoSQL Injection Lab</span><span>Tədris məqsədli layihə · MongoDB Atlas</span></footer>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
